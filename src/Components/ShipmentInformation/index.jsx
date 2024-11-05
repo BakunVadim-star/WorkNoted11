@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 function ShipmentInformation() {
   const navigate = useNavigate();
+  const location = useLocation(); 
 
   const [shipmentData, setShipmentData] = useState({
     address: '',
@@ -20,6 +21,11 @@ function ShipmentInformation() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    if (name === "zip" && !/^\d*$/.test(value)) {
+      return;
+    }
+
     setShipmentData((prevData) => ({
       ...prevData,
       [name]: value
@@ -41,17 +47,16 @@ function ShipmentInformation() {
   const states = selectedCountry ? selectedCountry.states : [];
 
   useEffect(() => {
-    const currentPath = location.pathname;
     const menuLinks = document.querySelectorAll('.link a');
 
     menuLinks.forEach((link) => {
-      if (link.getAttribute('href') === currentPath) {
+      if (link.getAttribute('href') === location.pathname) {
         link.classList.add('active');
       } else {
         link.classList.remove('active');
       }
     });
-  }, [location]);
+  }, [location.pathname]); 
 
   return (
     <div>
@@ -62,11 +67,11 @@ function ShipmentInformation() {
       <nav className='link'>
         <ul>
           <li><Link to="/cart">Cart</Link></li> 
-          <li><Link to="/contactinformation">Contact Information</Link></li>
-          <li><Link to="/shipmentinformation">Shipment Information</Link></li>
+          <li><Link to="/contactInformation">Contact Information</Link></li>
+          <li><Link to="/shipmentInformation">Shipment Information</Link></li>
         </ul>
       </nav>
-      <h5 className='contact-inf'>Shipment information</h5>
+      <h5 className='contact-inf'>Shipment Information</h5>
       <form onSubmit={handleSubmit} className='form-shipment'>
         <div>
           <label htmlFor="address">Address (No P. O. Boxes)*</label>
@@ -101,7 +106,16 @@ function ShipmentInformation() {
           </div>
           <div>
             <label htmlFor="zip">ZIP code*</label>
-            <input type="text" id="zip" name="zip" placeholder="Enter your ZIP code" value={shipmentData.zip} onChange={handleChange} required />
+            <input
+              type="text"
+              id="zip"
+              name="zip"
+              placeholder="Enter your ZIP code"
+              value={shipmentData.zip}
+              onChange={handleChange}
+              pattern="\d*"
+              required
+            />
           </div>
         </div>
         <button className='submit-shipment' type='submit'>Next step</button>
@@ -111,4 +125,3 @@ function ShipmentInformation() {
 }
 
 export default ShipmentInformation;
-

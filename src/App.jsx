@@ -17,8 +17,8 @@ function App() {
         <Route path="/products" element={<Products />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/confirmation" element={<Checkout />} />
-        <Route path="/shipmentinformation" element={<ShipmentInformation />} />
-        <Route path="/contactinformation" element={<ContactInformation />} />
+        <Route path="/shipmentInformation" element={<ShipmentInformation />} />
+        <Route path="/contactInformation" element={<ContactInformation />} />
       </Routes>
     </Router>
     </CartProvider>

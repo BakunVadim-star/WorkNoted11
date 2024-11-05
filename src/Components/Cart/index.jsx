@@ -29,8 +29,8 @@ function Cart() {
       <nav className='link'>
         <ul>
           <li><Link to="/cart">Cart</Link></li> 
-          <li><Link to="/contactinformation">Contact Information</Link></li>
-          <li><Link to="/shipmentinformation">Shipment Information</Link></li>
+          <li><Link to="/contactInformation">Contact Information</Link></li>
+          <li><Link to="/shipmentInformation">Shipment Information</Link></li>
         </ul>
       </nav>
       <h2 className='title-cart'>Cart</h2>

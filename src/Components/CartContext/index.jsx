@@ -47,8 +47,9 @@ export const CartProvider = ({ children }) => {
   const totalQuantity = cart.reduce((sum, product) => sum + product.quantity, 0);
 
   const totalSum = cart.reduce((sum, product) => {
-    const pricePerItem = parseFloat(product.price.replace('$', ''));
-    return sum + pricePerItem * product.quantity;
+    const pricePerItem = parseFloat(product.price.replace(/[^0-9.-]+/g, ""));
+    const validPrice = isNaN(pricePerItem) ? 0 : pricePerItem; 
+    return sum + (validPrice * product.quantity);
   }, 0);
 
   return (
