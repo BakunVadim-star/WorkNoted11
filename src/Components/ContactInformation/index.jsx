@@ -77,15 +77,39 @@ function ContactInformation() {
       <form onSubmit={handleSubmit}>
         <div>
           <label htmlFor="firstname">First name*</label>
-          <input type="text" id="firstname" name="firstname" placeholder="Enter your first name" value={contactData.firstname} onChange={handleChange} required />
+          <input 
+            type="text" 
+            id="firstname" 
+            name="firstname" 
+            placeholder="Enter your first name" 
+            value={contactData.firstname} 
+            onChange={handleChange} 
+            required 
+          />
         </div>
         <div>
           <label htmlFor="lastname">Last name*</label>
-          <input type="text" id="lastname" name="lastname" placeholder="Enter your last name" value={contactData.lastname} onChange={handleChange} required />
+          <input 
+            type="text" 
+            id="lastname" 
+            name="lastname" 
+            placeholder="Enter your last name" 
+            value={contactData.lastname} 
+            onChange={handleChange} 
+            required 
+          />
         </div>
         <div>
           <label htmlFor="email">Email*</label>
-          <input type="email" id="email" name="email" placeholder="Enter your email" value={contactData.email} onChange={handleChange} required />
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="Enter your email" 
+            value={contactData.email} 
+            onChange={handleChange} 
+            required 
+          />
         </div>
         <div>
           <label htmlFor="phone">Phone*</label>

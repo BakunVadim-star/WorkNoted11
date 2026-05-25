@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 function ShipmentInformation() {
   const navigate = useNavigate();
-  const location = useLocation(); 
+  const location = useLocation();
 
   const [shipmentData, setShipmentData] = useState({
     address: '',
@@ -37,7 +37,7 @@ function ShipmentInformation() {
 
     if (shipmentData.address && shipmentData.city && shipmentData.country && shipmentData.state && shipmentData.zip) {
       localStorage.setItem('shipmentData', JSON.stringify(shipmentData));
-      navigate('/confirmation'); 
+      navigate('/confirmation');
     } else {
       alert('Please fill in all required fields.');
     }
@@ -56,7 +56,7 @@ function ShipmentInformation() {
         link.classList.remove('active');
       }
     });
-  }, [location.pathname]); 
+  }, [location.pathname]);
 
   return (
     <div>
@@ -66,7 +66,7 @@ function ShipmentInformation() {
       </nav>
       <nav className='link'>
         <ul>
-          <li><Link to="/cart">Cart</Link></li> 
+          <li><Link to="/cart">Cart</Link></li>
           <li><Link to="/contactInformation">Contact Information</Link></li>
           <li><Link to="/shipmentInformation">Shipment Information</Link></li>
         </ul>
@@ -75,20 +75,49 @@ function ShipmentInformation() {
       <form onSubmit={handleSubmit} className='form-shipment'>
         <div>
           <label htmlFor="address">Address (No P. O. Boxes)*</label>
-          <input type="text" id="address" name="address" placeholder="Enter your address" value={shipmentData.address} onChange={handleChange} required />
+          <input 
+            type="text" 
+            id="address" 
+            name="address" 
+            placeholder="Enter your address" 
+            value={shipmentData.address} 
+            onChange={handleChange} 
+            required 
+          />
         </div>
         <div>
           <label htmlFor="apartment">Apartment, suite etc. (optional)</label>
-          <input type="text" id="apartment" name="apartment" placeholder="Enter your apartment information" value={shipmentData.apartment} onChange={handleChange} />
+          <input 
+            type="text" 
+            id="apartment" 
+            name="apartment" 
+            placeholder="Enter your apartment information" 
+            value={shipmentData.apartment} 
+            onChange={handleChange} 
+          />
         </div>
         <div>
           <label htmlFor="city">City*</label>
-          <input type="text" id="city" name="city" placeholder="Enter your city" value={shipmentData.city} onChange={handleChange} required />
+          <input 
+            type="text" 
+            id="city" 
+            name="city" 
+            placeholder="Enter your city" 
+            value={shipmentData.city} 
+            onChange={handleChange} 
+            required 
+          />
         </div>
         <div className='country-state-zip'>
           <div>
             <label htmlFor="country">Country/Region*</label>
-            <select id="country" name="country" value={shipmentData.country} onChange={handleChange} required>
+            <select 
+              id="country" 
+              name="country" 
+              value={shipmentData.country} 
+              onChange={handleChange} 
+              required
+            >
               <option value="">Select your country/region</option>
               {countries.map((country, index) => (
                 <option key={index} value={country.name}>{country.name}</option>
@@ -97,7 +126,13 @@ function ShipmentInformation() {
           </div>
           <div>
             <label htmlFor="state">State*</label>
-            <select id="state" name="state" value={shipmentData.state} onChange={handleChange} required>
+            <select 
+              id="state" 
+              name="state" 
+              value={shipmentData.state} 
+              onChange={handleChange} 
+              required
+            >
               <option value="">Select your state</option>
               {states.map((state, index) => (
                 <option key={index} value={state}>{state}</option>
